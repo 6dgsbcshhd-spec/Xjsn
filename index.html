@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4f7">
+<title>Загрузка любви</title>
+<style>
+:root{--pink:#f08eaa;--deep:#bd5478;--ink:#6f4052;--cream:#fff8fa}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+body{min-height:100svh;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse at 50% 30%,#fff 0%,#fff7fa 42%,#fce8ef 100%);display:grid;place-items:center}
+body:before,body:after{content:"";position:fixed;width:290px;height:290px;border-radius:50%;filter:blur(75px);opacity:.45;pointer-events:none}
+body:before{background:#ffc9d9;top:-120px;left:-100px}body:after{background:#f8d7e6;right:-120px;bottom:-130px}
+main{width:min(94vw,720px);min-height: min(760px,94svh);display:flex;align-items:center;justify-content:center;position:relative;padding:26px 16px;z-index:1}
+.panel{width:100%;text-align:center;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c17a91;margin-bottom:16px}
+h1{font-size:clamp(28px,6vw,43px);font-weight:650;letter-spacing:-.04em;margin:0 0 12px;color:#8f4d66}
+.sub{font-size:14px;color:#b17b8e;margin:0 0 30px}
+.terminal{max-width:510px;margin:0 auto 20px;text-align:left;background:rgba(255,255,255,.62);border:1px solid rgba(226,166,187,.36);border-radius:20px;padding:18px 20px;box-shadow:0 16px 55px rgba(175,99,127,.09);backdrop-filter:blur(18px);min-height:156px}
+.termhead{display:flex;gap:6px;margin-bottom:14px}.dot{width:7px;height:7px;border-radius:50%;background:#e8b3c5}.termline{font:12px/1.9 ui-monospace,SFMono-Regular,monospace;color:#a66a82;white-space:pre-wrap;overflow-wrap:anywhere}.termline strong{color:#c45c82;font-weight:600}
+.progress-wrap{max-width:510px;margin:0 auto 12px;height:5px;border-radius:10px;background:#f4dce5;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#f4a8c0,#c96c91);border-radius:10px;transition:width .12s linear}
+.percent{font:11px ui-monospace,monospace;color:#b77d92;text-align:right;max-width:510px;margin:0 auto}
+.hidden{display:none!important}
+.heart-button{border:0;background:linear-gradient(145deg,#fff,#fff0f5);width:190px;height:174px;cursor:pointer;position:relative;filter:drop-shadow(0 15px 20px rgba(191,88,125,.18));transition:transform .25s}
+.heart-button:hover{transform:translateY(-4px) scale(1.025)}.heart-button:active{transform:scale(.97)}
+.heart-shape{position:absolute;inset:0;display:grid;place-items:center}
+.heart-shape svg{width:100%;height:100%;overflow:visible}
+.heart-shape path{fill:#ef9bb5;stroke:#e78ca9;stroke-width:1}
+.heart-button span{position:absolute;inset:0;display:grid;place-items:center;padding-top:13px;color:white;font-size:15px;font-weight:650;text-shadow:0 1px 5px #bf6383}
+.hint{font-size:13px;color:#bd8297;margin-top:8px}
+#loveStage{width:100%;display:flex;flex-direction:column;align-items:center}
+#loveTitle{font-size:clamp(23px,5vw,34px);font-weight:650;color:#96536c;margin:0 0 8px;letter-spacing:-.035em}
+#loveNote{font-size:12px;color:#bd8297;margin:0 0 16px}
+.heart-cloud{width:min(94vw,560px);height:min(78vw,440px);min-height:330px;max-height:440px;position:relative;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;animation:drawIn .8s ease both}
+@keyframes drawIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.heart-row{height:16px;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.8vw,7px);white-space:nowrap;width:100%}
+.word{display:inline-block;white-space:nowrap;font-size:clamp(8px,1.65vw,12px);line-height:1;font-weight:700;color:#c76f8e;opacity:0;transform:translateY(5px) scale(.92);animation:wordIn .55s cubic-bezier(.2,.8,.2,1) forwards;text-shadow:0 1px 9px rgba(255,255,255,.9)}
+@keyframes wordIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.heart-cloud.pulsing{animation:heartPulse 2.2s ease-in-out infinite}
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.signature{font-size:12px;color:#c18a9e;margin-top:3px;letter-spacing:.08em}
+.spark{position:fixed;pointer-events:none;color:#e69ab3;animation:float 3s ease-in-out infinite;opacity:.5}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+@media(max-width:430px){main{padding:18px 10px}.terminal{padding:15px;min-height:150px}.heart-cloud{height:390px}.word{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="loading">
+  <div class="eyebrow">private connection · 01</div>
+  <h1>Загрузка любви</h1>
+  <p class="sub">Инициализация самого важного процесса…</p>
+  <div class="terminal">
+    <div class="termhead"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+    <div class="termline" id="logs"></div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+  <div class="percent" id="percent">0%</div>
+</section>
+<section class="panel hidden" id="ready">
+  <div class="eyebrow">connection established</div>
+  <h1>Для одного особенного человека</h1>
+  <p class="sub">Кажется, здесь кое-что накопилось…</p>
+  <button class="heart-button" id="openHeart" aria-label="Нажми котик">
+    <div class="heart-shape"><svg viewBox="0 0 200 180" aria-hidden="true"><path d="M100 166 C82 148 12 99 12 53 C12 9 67 -4 100 39 C133 -4 188 9 188 53 C188 99 118 148 100 166Z"/></svg></div>
+    <span>нажми котик❤️</span>
+  </button>
+  <div class="hint">только для тебя</div>
+</section>
+<section class="panel hidden" id="loveStage">
+  <div class="eyebrow">a message in every language</div>
+  <h2 id="loveTitle">Я тебя люблю</h2>
+  <p id="loveNote">Слова будут появляться постепенно, слой за слоем.</p>
+  <div class="heart-cloud" id="heartCloud" aria-label="Сердце из признаний в любви"></div>
+  <div class="signature">♡ from my heart to yours ♡</div>
+</section>
+</main>
+<script>
+const logEl=document.getElementById('logs'),bar=document.getElementById('bar'),pct=document.getElementById('percent');
+const lines=[
+'>> booting emotion_core.dll',
+'0xA7F2 :: searching for the right words…',
+'загрузка нежности // cache: 0xLOVE',
+'connecting_to: your_smile',
+'♥ compiling 1000 reasons to smile',
+'translating feelings into every language',
+'ERROR 404: подходящих слов слишком мало',
+'>> retrying_with_more_love.exe',
+'heart.module ................. loaded'
+];
+let li=0,progress=0;
+function addLine(){if(li<lines.length){logEl.innerHTML+=(li===lines.length-1?'<strong>'+lines[li]+'</strong>':lines[li])+'\\n';li++;}}
+addLine();const logTimer=setInterval(addLine,190);
+const timer=setInterval(()=>{progress=Math.min(100,progress+Math.ceil(Math.random()*7)+2);bar.style.width=progress+'%';pct.textContent=progress+'%';if(progress>=100){clearInterval(timer);clearInterval(logTimer);while(li<lines.length)addLine();setTimeout(()=>{document.getElementById('loading').classList.add('hidden');document.getElementById('ready').classList.remove('hidden')},450)}},85);
+const phrases=[
+'Я люблю тебя','I love you','Je t’aime','Te amo','愛してる','사랑해','我爱你','Seni seviyorum',
+'Ich liebe dich','Ti amo','Я кохаю','Te quiero','أحبك','Kocham cię','Eu te amo','Ik hou van jou',
+'Люблю тебя','Mahal kita','愛してるよ','Σ’ αγαπώ','Volim te','Te iubesc','Rakastan sinua',
+'Minä rakastan','Jeg elsker dig','Jag älskar dig','Amo-te','T’estimo','Maite zaitut',
+'אני אוהב אותך','دوستت دارم','मैं तुमसे प्यार करता हूँ','আমি তোমাকে ভালোবাসি',
+'நான் உன்னை காதலிக்கிறேன்','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','მიყვარხარ','Ես քեզ սիրում եմ',
+'Мен сені сүйемін','Мин сине яратам','Ман туро дӯст медорам','Nakupenda',
+'Ngiyakuthanda','Ek is lief vir jou','Ke a go rata','Mi amas vin','Aloha wau iā ʻoe',
+'Anh yêu em','Aku cinta kamu','ฉันรักคุณ','Saya cinta kamu','❤️'
+];
+const cloud=document.getElementById('heartCloud');
+
+function insideHeart(x, screenY){
+  // Implicit heart equation, with its point facing downward.
+  const y=-screenY;
+  return Math.pow(x*x+y*y-1,3)-x*x*y*y*y <= 0;
+}
+function buildHeart(){
+  cloud.innerHTML='';
+  const rowCount=23;
+  const phrasesPerRow=[];
+  for(let r=0;r<rowCount;r++){
+    const y=-0.94+(1.88*r/(rowCount-1));
+    let edge=0;
+    for(let x=0;x<=1.05;x+=0.0025){
+      if(insideHeart(x,y)) edge=x;
+    }
+    const rowWidth=Math.max(0,edge*2);
+    if(rowWidth<0.10) continue;
+    const count=Math.max(1,Math.floor(rowWidth*9.5));
+    const row=document.createElement('div');
+    row.className='heart-row';
+    row.style.width=(rowWidth*100)+'%';
+    for(let c=0;c<count;c++){
+      const word=document.createElement('span');
+      word.className='word';
+      word.textContent=phrases[(r*7+c*3)%phrases.length];
+      word.style.animationDelay=(r*0.23+c*0.045)+'s';
+      if((r+c)%4===0) word.style.color='#ad5879';
+      row.appendChild(word);
+    }
+    cloud.appendChild(row);
+  }
+  const totalDelay=rowCount*0.23+1.5;
+  setTimeout(()=>cloud.classList.add('pulsing'),totalDelay*1000);
+}
+document.getElementById('openHeart').addEventListener('click',()=>{
+ document.getElementById('ready').classList.add('hidden');
+ document.getElementById('loveStage').classList.remove('hidden');
+ buildHeart();
+});
+window.addEventListener('resize',()=>{if(!document.getElementById('loveStage').classList.contains('hidden')){cloud.innerHTML='';buildHeart()}});
+</script>
+</body>
+</html>
