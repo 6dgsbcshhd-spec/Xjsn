@@ -153,7 +153,7 @@ function makeText(){
   const t=document.createElement('canvas');t.width=W;t.height=H;const x=t.getContext('2d');
   const s=Math.min(W/7.4,70),y=H*.1;
   x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`900 ${s}px -apple-system,Arial,sans-serif`;
-  x.fillText('Полина,',W/2,y);x.fillText('я тебя люблю',W/2,y+s*1.15);
+  x.fillText('Полина,',W/2,y);x.fillText('с новым годом🎉🎄',W/2,y+s*1.15);
   const d=x.getImageData(0,0,W,H).data;text=[];
   for(let j=0;j<H*.4;j+=4)for(let i=0;i<W;i+=4){
     if(d[((j|0)*t.width+i)*4+3]<128)continue;
